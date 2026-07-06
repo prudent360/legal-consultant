@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand palette — deep green + gold, professional legal identity (inspired by cacregister.com.ng) */
+  --color-navy-50: #f0f7f2;
+  --color-navy-100: #dceee1;
+  --color-navy-200: #b8dcc3;
+  --color-navy-300: #7cc494;
+  --color-navy-400: #4aaa6a;
+  --color-navy-500: #2d8a50;
+  --color-navy-600: #1f6e3d;
+  --color-navy-700: #195833;
+  --color-navy-800: #0f4526;
+  --color-navy-900: #0a3119;
+  --color-navy-950: #051e0f;
+
+  --color-gold-50: #fef9ec;
+  --color-gold-100: #fcf0c8;
+  --color-gold-200: #f9e08d;
+  --color-gold-300: #f5cc52;
+  --color-gold-400: #f2ba2a;
+  --color-gold-500: #e9a213;
+  --color-gold-600: #cd7d0e;
+  --color-gold-700: #a95b10;
+  --color-gold-800: #8a4814;
+  --color-gold-900: #723b14;
+
+  --color-ink: #0e1a12;
+  --color-paper: #f8faf9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.25rem;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Utility helpers */
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Subtle animated reveal used on scroll-in sections */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Decorative dotted grid background */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+/* Timeline vertical line */
+.timeline-line {
+  position: relative;
+}
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--color-navy-200), var(--color-navy-100));
+  border-radius: 2px;
+}
+
+/* Footer keyword marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
 }
